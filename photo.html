@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>รูปของเรา ♡</title><link rel="stylesheet" href="style.css"></head><body><main><section class="panel"><div class="sticker">💌 🐻</div><h1>ไอรักยู</h1><p>ไออาจจะใช้เอไอเยอะแต่ไอตั้งใจทำไอรักยูนะ</p>
+<div>
+<img src="mumu.jpeg" alt="hidden"
+height="250"
+width="200"/></div><p id="scoreLine"></p><p>ขอบคุณที่ตอบคำถามนะ ♡</p><button onclick="location.href='index.html'">กลับหน้าแรก</button></section></main><script>document.getElementById('scoreLine').textContent='คะแนนคำถาม 1–9: '+(Number(sessionStorage.getItem('score')||0))+' / 9';document.getElementById('photoInput').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);let im=document.getElementById('photoPreview');im.src=url;im.classList.remove('hidden');});</script></body></html>

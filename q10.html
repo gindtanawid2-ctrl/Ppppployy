@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>คำถาม 10 ♡</title><link rel="stylesheet" href="style.css"><script src="questions.js"></script></head><body><main><section class="panel"><div class="sticker">🌷 💗</div><p class="small">คำถาม 10 / 10</p><div class="progress"><div class="bar" style="width:100%"></div></div><h1 id="q"></h1><div id="choices"></div><footer>🌸 ♡ 🧸 ♡ 🌸</footer></section></main><div class="pop hidden" id="popup"><div class="popbox"><div class="sticker" id="popSticker">🌸</div><h2 id="popTitle"></h2><p id="popText"></p><button id="nextBtn">ไปต่อ ♡</button></div></div><script>
+let score=Number(sessionStorage.getItem('score')||0);
+function popup(ok,msg){const p=document.getElementById('popup');p.classList.remove('hidden');document.getElementById('popTitle').textContent=ok?'ตอบถูกแล้ว! ♡':'ยังไม่ใช่น้า ♡';document.getElementById('popText').textContent=msg;document.getElementById('popSticker').textContent=ok?'🎉🐻':'🥺🌷';}
+function closePop(next){document.getElementById('popup').classList.add('hidden');location.href=next;}
+let q=questions[9];document.getElementById('q').textContent=q.q;
+let loveBtn, noBtn, loveSize=1;
+q.a.forEach((label,n)=>{
+ let b=document.createElement('button');b.className='choice';b.textContent=label;
+ if(n===0){b.id='loveBtn';loveBtn=b;}
+ else {b.id='noBtn';noBtn=b;}
+ b.onclick=()=>{
+   if(n===1){
+     loveSize=Math.min(loveSize+0.22,4.2);
+     loveBtn.style.transform=`scale(${loveSize})`;
+     loveBtn.style.zIndex="2"; loveBtn.style.position="relative";
+     loveBtn.style.boxShadow="0 6px 0 #e99cbe, 0 0 22px #f7b7d5";
+     b.textContent="ไม่รัก 😶";
+     document.getElementById('popSticker').textContent="🥺💗";
+     document.getElementById('popTitle').textContent="อ้าว... จริงเหรอ 🥺";
+     document.getElementById('popText').textContent="ลองกดอีกทีสิ 💗";
+     document.getElementById('popup').classList.remove('hidden');
+     document.getElementById('nextBtn').textContent="ลองอีกที";
+     document.getElementById('nextBtn').onclick=()=>document.getElementById('popup').classList.add('hidden');
+   } else {
+     score++;sessionStorage.setItem('score',score);
+     popup(true,"เย้! ได้คำตอบที่อยากได้แล้ว 💗");
+     document.getElementById('nextBtn').textContent="ไปหน้ารูป ♡";
+     document.getElementById('nextBtn').onclick=()=>closePop('photo.html');
+   }
+ };
+ document.getElementById('choices').appendChild(b);
+});
+</script></body></html>

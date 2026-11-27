@@ -1,0 +1,13 @@
+
+:root{--pink:#f6b9d3;--deep:#d96b9f;--pale:#fff0f6;--ink:#70475b;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--pale);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(#f5b5d1 1.2px,transparent 1.2px);background-size:22px 22px}
+main{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.panel{width:min(600px,100%);background:#fff;border:2px solid #f9d4e4;border-radius:28px;padding:clamp(22px,5vw,40px);box-shadow:0 14px 40px #e7a6c526;text-align:center}
+h1{font-size:clamp(1.5rem,5vw,2.2rem);margin:8px 0;color:var(--deep)}h2{font-size:1.25rem;color:var(--deep)}
+p{line-height:1.7}.sticker{font-size:2.3rem;display:inline-block;animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px) rotate(4deg)}}
+button{border:0;border-radius:999px;background:var(--pink);color:#753d58;font-weight:700;font-size:1rem;padding:13px 22px;margin:6px;cursor:pointer;transition:transform .18s,background .18s;box-shadow:0 4px 0 #e99cbe}button:hover{transform:translateY(-2px);background:#f7a9cb}button:active{transform:translateY(1px)}button.secondary{background:#fff0f6;box-shadow:0 4px 0 #f2c9dc}button.choice{display:block;width:100%;margin:12px 0;text-align:left;background:#fff7fb;border:1.5px solid #f5c9dd;box-shadow:none}button.choice:hover{background:#ffebf5}
+.hidden{display:none!important}.progress{height:9px;background:#fbe0ec;border-radius:99px;overflow:hidden;margin:18px 0}.bar{height:100%;width:0;background:var(--deep);transition:width .3s}.small{font-size:.9rem;color:#a36b86}.pop{position:fixed;inset:0;background:#70475b55;display:flex;align-items:center;justify-content:center;padding:22px;z-index:5}.popbox{background:white;border-radius:26px;padding:28px;max-width:360px;width:100%;box-shadow:0 15px 50px #63384a33;text-align:center;border:3px solid #f9d4e4}.popbox .sticker{font-size:3.2rem}.popbox h2{margin:5px}.popbox p{margin:8px 0 18px}
+input[type=file]{max-width:100%;margin:15px 0}#photoPreview{width:min(100%,350px);max-height:420px;object-fit:contain;border-radius:18px;margin:12px auto;border:4px solid #f8cde0;display:block}#finalMsg{white-space:pre-wrap}
+#loveArea{min-height:125px;position:relative;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}#noBtn{position:relative}
+footer{margin-top:18px;color:#c487a5;font-size:.8rem}

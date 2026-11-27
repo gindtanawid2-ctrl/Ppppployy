@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>คำถาม 8 ♡</title><link rel="stylesheet" href="style.css"><script src="questions.js"></script></head><body><main><section class="panel"><div class="sticker">🌷 💗</div><p class="small">คำถาม 8 / 10</p><div class="progress"><div class="bar" style="width:80%"></div></div><h1 id="q"></h1><div id="choices"></div><footer>🌸 ♡ 🧸 ♡ 🌸</footer></section></main><div class="pop hidden" id="popup"><div class="popbox"><div class="sticker" id="popSticker">🌸</div><h2 id="popTitle"></h2><p id="popText"></p><button id="nextBtn">ไปต่อ ♡</button></div></div><script>
+let score=Number(sessionStorage.getItem('score')||0);
+function popup(ok,msg){const p=document.getElementById('popup');p.classList.remove('hidden');document.getElementById('popTitle').textContent=ok?'ตอบถูกแล้ว! ♡':'ยังไม่ใช่น้า ♡';document.getElementById('popText').textContent=msg;document.getElementById('popSticker').textContent=ok?'🎉🐻':'🥺🌷';}
+function closePop(next){document.getElementById('popup').classList.add('hidden');location.href=next;}
+
+let q=questions[7];document.getElementById('q').textContent=q.q;
+q.a.forEach((label,n)=>{let b=document.createElement('button');b.className='choice';b.textContent=label;b.onclick=()=>{
+if(q.love&&n!==0){b.textContent='แน่ใจนะ? ลองคิดอีกที 💗';b.style.transform='scale(1.12)';b.style.fontSize='1.2rem';setTimeout(()=>{b.style.transform='';b.style.fontSize='';b.textContent=label},700);return;}
+let ok=n===q.correct;if(ok&&!q.love){score++;sessionStorage.setItem('score',score);}
+popup(ok,q.love?'เย้! ได้คำตอบที่อยากได้แล้ว 💗':(ok?'ของมันแน่ '+score+' คะแนน':'รักมากเลยนะ🥺'));
+document.getElementById('nextBtn').onclick=()=>closePop('q9.html');
+};document.getElementById('choices').appendChild(b);});
+</script></body></html>
